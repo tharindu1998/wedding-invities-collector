@@ -4,6 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "generate:guests": "node scripts/generate-guests.mjs",
+    "predev": "npm run generate:guests",
+    "predev:app": "npm run generate:guests",
+    "prebuild": "npm run generate:guests",
     "dev": "netlify dev",
     "dev:app": "vite",
     "build": "vite build",

@@ -9,6 +9,15 @@ npm install
 npm run dev
 ```
 
+## Personalized invitation URLs
+
+Run `npm run generate:guests` after changing the CSV files. This creates:
+
+- `/wedding-invitation/<slug>` links for guests in `public/church and reception/`
+- `/church-invitation/<slug>` links for guests in `public/church only/`
+
+Titles are included in reception and wedding names (for example, `Mr. Ramal` becomes `/wedding-invitation/mr-ramal`). The full generated URL list is available at `/invitation-links.json`.
+
 The RSVP function runs with Netlify Dev rather than Vite's development server:
 
 ```sh
