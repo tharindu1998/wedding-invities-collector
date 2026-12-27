@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import guests from './generated-guests.json';
 
 const weddingDate = new Date('2027-01-27T08:15:00+05:30');
 const churchMap = 'https://maps.app.goo.gl/jAyANxSCMZVxp43Z7';
@@ -165,9 +166,17 @@ function BackgroundMusic({ audioRef, isPlaying, audioError, onToggle, onPlay, on
 }
 
 export default function App() {
-  const currentPath = window.location.pathname;
-  const isAllowedPath = currentPath === '/church-invitation' || currentPath === '/wedding-invitation';
-  const churchOnly = currentPath === '/church-invitation';
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  const weddingRoute = currentPath.match(/^\/wedding-invitation(?:\/([^/]+))?$/);
+  const churchRoute = currentPath.match(/^\/church-invitation(?:\/([^/]+))?$/);
+  const churchOnly = Boolean(churchRoute);
+  const template = churchOnly ? 'church' : 'wedding';
+  const routeSlug = decodeURIComponent(weddingRoute?.[1] || churchRoute?.[1] || '');
+  const routeGuest = routeSlug
+    ? guests.find((guest) => guest.template === template && guest.slug === routeSlug)
+    : null;
+  const isAllowedPath = Boolean(weddingRoute || churchRoute) && (!routeSlug || Boolean(routeGuest));
+  const guestName = routeGuest?.displayName;
   const [countdown, setCountdown] = useState(getCountdown);
   const audioRef = useRef(null);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
@@ -228,10 +237,17 @@ export default function App() {
       {!invitationOpened && (
         <section aria-labelledby="opening-title" aria-modal="true" className={`invitation-opening${invitationOpening ? ' invitation-opening--opening' : ''}`} role="dialog">
           <div className="invitation-opening__content">
-            <p className="eyebrow" id="opening-title">A wedding invitation for you</p>
+            <p className="eyebrow" id="opening-title">
+              {guestName ? `A wedding invitation for ${guestName}` : 'A wedding invitation for you'}
+            </p>
             <button aria-label="Open the wedding invitation and play music" className="invitation-opening__envelope-button" onClick={openInvitation} type="button">
               <span aria-hidden="true" className="invitation-opening__envelope">
-                <span className="invitation-opening__card">You are invited</span>
+                <span className="invitation-opening__card">
+                  <span className="invitation-opening__card-title">You are invited</span>
+                  <span className="invitation-opening__card-couple">Christina &amp; Shenal</span>
+                  <span className="invitation-opening__card-request">requests the pleasure of your company</span>
+                  {guestName && <strong>{guestName}</strong>}
+                </span>
                 <span className="invitation-opening__back" />
                 <span className="invitation-opening__flap" />
                 <span className="invitation-opening__front" />
@@ -269,7 +285,8 @@ export default function App() {
           <p className="hero__scripture">Song of Solomon 8:7</p>
           <p className="eyebrow hero__eyebrow">Together with our families</p>
           <h1><span>Christina <small>Perera</small></span><i>&amp;</i><span>Shenal <small>Fernando</small></span></h1>
-          <p className="hero__invitation">joyfully invite you to celebrate their marriage</p>
+          <p className="hero__request">requests the pleasure of your company</p>
+          {guestName && <p className="hero__guest">{guestName}</p>}
           <p className="hero__date"><span>Wednesday</span><b>27</b><span>January 2027</span></p>
           <a className="button button--rose" href="#celebration">Explore the celebration <span aria-hidden="true">↓</span></a>
         </div>
@@ -320,6 +337,7 @@ export default function App() {
               kind="Wedding Reception"
               title="Ranowell Hotel"
               subtitle="Kochchikade, Negombo"
+              time="Reception starts at 10:15 am"
               description="We would be delighted to celebrate our wedding with you."
               map={hotelMap}
               symbol="❧"
