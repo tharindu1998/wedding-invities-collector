@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import guests from './generated-guests.json';
 
-const weddingDate = new Date('2027-01-27T08:15:00+05:30');
+const weddingDate = new Date('2027-01-27T08:45:00+05:30');
 const churchMap = 'https://maps.app.goo.gl/jAyANxSCMZVxp43Z7';
 const hotelMap = 'https://maps.app.goo.gl/FJEhGb1gawxALT8T6';
 const rsvpEndpoint = import.meta.env.VITE_RSVP_ENDPOINT || '/.netlify/functions/rsvp';
@@ -19,8 +19,8 @@ function getCountdown() {
 }
 
 function CalendarLinks({ churchOnly }) {
-  const start = '20270127T024500Z';
-  const end = '20270127T034500Z';
+  const start = '20270127T031500Z';
+  const end = '20270127T041500Z';
   const calendarUrl = new URL('https://calendar.google.com/calendar/render');
   calendarUrl.search = new URLSearchParams({
     action: 'TEMPLATE',
@@ -29,8 +29,8 @@ function CalendarLinks({ churchOnly }) {
       : 'Shenal Fernando & Christina Perera’s Wedding',
     dates: `${start}/${end}`,
     details: churchOnly
-      ? 'Wedding Mass at St. Anne’s Church, Kurana at 8:15 AM. RSVP by 15 December 2026.'
-      : 'Wedding Mass at St. Anne’s Church, Kurana at 8:15 AM. Reception at Ranowell Hotel, Kochchikade, Negombo. RSVP by 15 December 2026.',
+      ? 'Wedding Mass at St. Anne’s Church, Kurana at 8.45 am. RSVP by 10 January 2027.'
+      : 'Wedding Mass at St. Anne’s Church, Kurana at 8.45 am. Reception at Ranowell Hotel, Kochchikade, Negombo. RSVP by 10 January 2027.',
     location: 'St. Anne’s Church, Kurana',
     ctz: 'Asia/Colombo',
   }).toString();
@@ -327,7 +327,7 @@ export default function App() {
           <Venue
             kind="Holy Matrimony"
             title="St. Anne’s Church, Kurana"
-            time="Holy Mass at 8:15 am"
+            time="Holy Mass at 8.45 am"
             description="Join us as we exchange our marriage vows in a sacred mass."
             map={churchMap}
             symbol="✝"
@@ -363,7 +363,7 @@ export default function App() {
       <section className="rsvp-section section" id="rsvp">
         <div className="rsvp-panel">
           <aside className="rsvp-panel__aside">
-            <p className="eyebrow">Kindly reply by 15 December 2026</p>
+            <p className="eyebrow">Kindly reply by 10 January 2027</p>
             <h2>We hope you can join us.</h2>
             <p className="rsvp-panel__copy">Please let us know whether you’ll be joining us. We can’t wait to celebrate together.</p>
             <div className="contacts">
@@ -381,7 +381,7 @@ export default function App() {
             <span aria-hidden="true" className="rsvp-panel__watermark">S &amp; C</span>
           </aside>
           <div className="rsvp-panel__form">
-            <p className="eyebrow rsvp-panel__mobile-date">Kindly reply by 15 December 2026</p>
+            <p className="eyebrow rsvp-panel__mobile-date">Kindly reply by 10 January 2027</p>
             <RsvpForm />
             <p className="privacy-note">Your details will only be used for our wedding guest list.</p>
           </div>
